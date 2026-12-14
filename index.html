@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b1a">
+  <meta name="description" content="Tao dep trai">
+  <link rel="icon" href="favicon.webp" sizes="any">
+  <title>hihi</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{--bg:#080b1a;--panel:rgba(17,23,48,.72);--text:#f4f6ff;--muted:#a7b0cc;--cyan:#63f3ff;--pink:#ff65c8;--violet:#9c83ff;--line:rgba(154,171,255,.17)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 12% 5%,rgba(83,73,196,.23),transparent 34%),radial-gradient(ellipse at 90% 35%,rgba(255,70,174,.13),transparent 32%),var(--bg);color:var(--text);font-family:'Be Vietnam Pro',sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:-1}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font:700 20px 'Space Grotesk';letter-spacing:-.7px}.brand b{color:var(--cyan);text-shadow:0 0 16px #63f3ff88}
+    .navlinks{display:flex;gap:28px;color:var(--muted);font-size:13px}.navlinks a{transition:.25s}.navlinks a:hover{color:var(--cyan);text-shadow:0 0 14px #63f3ff88}
+    .hero{min-height:660px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px;padding:80px 0 95px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #63f3ff45;background:#63f3ff0c;color:var(--cyan);padding:9px 14px;border-radius:99px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+    .dot{width:7px;height:7px;background:#72ffbd;border-radius:50%;box-shadow:0 0 12px #72ffbd}
+    h1{font:700 clamp(48px,7vw,82px)/1.04 'Space Grotesk';letter-spacing:-4px;margin:25px 0 18px}
+    h1 span{background:linear-gradient(100deg,var(--cyan),#a99aff 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #8b8bff35)}
+    .lead{color:var(--muted);font-size:16px;line-height:1.9;max-width:590px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{padding:13px 20px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid var(--line);transition:.25s;display:inline-flex;align-items:center;gap:9px}
+    .btn.primary{background:linear-gradient(110deg,#5ceeff,#a18bff);color:#09101f;border:0;box-shadow:0 8px 30px #63eaff2b}
+    .hero-art{position:relative;display:grid;place-items:center;min-height:390px}
+    .orb{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#313c78,#171b3a 54%,#101328 70%);border:1px solid #a69aff55;box-shadow:0 0 50px #7068ff28,inset 0 0 50px #5e68ff22;display:grid;place-items:center;position:relative;animation:float 6s ease-in-out infinite}
+    .orb:before,.orb:after{content:"";position:absolute;inset:-17px;border:1px solid #63f3ff45;border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg)}.orb:after{inset:-32px;border-color:#ff65c844;transform:rotateX(68deg) rotateZ(45deg)}
+    .monogram{font:700 112px 'Space Grotesk';letter-spacing:-12px;background:linear-gradient(140deg,#fff,var(--cyan),var(--violet));-webkit-background-clip:text;color:transparent;text-shadow:0 0 35px #63f3ff33}
+    .orbit-tag{position:absolute;padding:10px 14px;background:#121832;border:1px solid var(--line);border-radius:12px;font-size:11px;color:#dce4ff;box-shadow:0 8px 30px #0005;animation:float 5s ease-in-out infinite}
+    .tag1{top:12%;right:-2%}.tag2{bottom:13%;left:-2%;animation-delay:-2s}.tag3{top:47%;left:-10%;animation-delay:-1s}
+    section{padding:72px 0}.section-head{margin-bottom:28px}.kicker{font-size:11px;color:var(--pink);letter-spacing:2px;text-transform:uppercase;font-weight:700}.section-head h2{font:700 clamp(30px,4vw,43px) 'Space Grotesk';letter-spacing:-1.5px;margin:10px 0}.section-head p{color:var(--muted);font-size:14px;line-height:1.8;max-width:650px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:25px;min-height:210px;backdrop-filter:blur(14px);position:relative;overflow:hidden}
+    .icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,#63f3ff20,#a18bff25);border:1px solid #9cafff30;margin-bottom:20px}
+    .card h3{font-size:16px;margin:0 0 10px}.card p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+    .project{min-height:235px}.project .pill{display:inline-block;font-size:10px;color:var(--cyan);border:1px solid #63f3ff3b;border-radius:99px;padding:5px 9px;margin-bottom:15px}
+    .stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.stack span{font-size:10px;color:#c4cbea;background:#ffffff0a;border:1px solid var(--line);padding:6px 9px;border-radius:7px}
+    .about-box{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}.about-copy,.stats{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:30px}.about-copy p{color:var(--muted);font-size:14px;line-height:2;margin:0 0 14px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:18px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff0c}.stat strong{font:700 27px 'Space Grotesk';display:block;color:var(--cyan)}.stat span{font-size:11px;color:var(--muted)}
+    .contact{border:1px solid #9b8bff44;background:linear-gradient(120deg,#171c3b,#211733);border-radius:24px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:0 0 45px #8a72ff12}.contact h2{font:700 32px 'Space Grotesk';margin:0 0 10px}.contact p{font-size:13px;color:var(--muted);margin:0}
+    footer{padding:30px 0 40px;color:#77809e;font-size:11px;display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:75px}
+    .helicopter{position:fixed;z-index:10000;right:24px;bottom:22px;font-size:27px;filter:drop-shadow(0 0 9px #63f3ff88);cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+    .helicopter:hover{transform:rotate(720deg) scale(1.35)}
+
+    /* Class chuyên dụng cho chế độ bay loạn xạ */
+    .troll-flying {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s !important;
+      will-change: transform;
+    }
+    .troll-flying.is-mad {
+      z-index: 9999 !important;
+      position: relative;
+      box-shadow: 0 0 30px rgba(255, 101, 200, 0.6), 0 0 60px rgba(99, 243, 255, 0.4) !important;
+      animation: none !important;
+    }
+    .spin-hover { display: inline-block; }
+
+    @keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding-top:65px;gap:25px}.lead{margin:auto}.actions{justify-content:center}.hero-art{min-height:350px}.grid{grid-template-columns:1fr 1fr}.about-box{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}}
+    @media(max-width:540px){.wrap{width:min(100% - 28px,1120px)}nav{height:70px}.navlinks{gap:12px;font-size:11px}.navlinks a:nth-child(2){display:none}h1{letter-spacing:-2.5px}.grid{grid-template-columns:1fr}.hero{min-height:auto;padding-bottom:55px}.hero-art{min-height:310px}.orb{width:260px}.monogram{font-size:90px}.tag3{left:0}.contact{padding:28px}footer{gap:10px;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home">o lo do<span style="color:var(--cyan)"></span><b> hihihi</b></a>
+      <div class="navlinks"><a href="#about">di mi xo</a><a href="#skills">tun tun tun sahu</a><a href="#projects">meomeo</a><a href="#contact">hu hu khec khec</a></div>
+    </nav>
+
+    <main id="home">
+      <div class="hero">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Còn sống</div>
+          <h1><span class="spin-hover" style="color:inherit;background:none;-webkit-text-fill-color:inherit">.hihi.</span><br><span class="spin-hover">.hehe.</span><span class="spin-hover">hoho.</span></h1>
+          <p class="lead">nhin cai cho gi 😏😏😏😏😏😏😏. HU hu hHU HU khececc kheccc</p>
+          <div class="actions"><a class="btn primary spin-hover" href="#projects">nut gi khong biet <span></span></a><a class="btn spin-hover" href="#about">bam thu di ban</a></div>
+        </div>
+        <div class="hero-art">
+          <div class="orb"><div class="monogram">💦</div></div>
+          <div class="orbit-tag tag1">⌘ &nbsp; dang cap</div><div class="orbit-tag tag2">✦ &nbsp; vipslip</div><div class="orbit-tag tag3">dep trai · phong cach</div>
+        </div>
+      </div>
+
+      <section id="about">
+        <div class="section-head"><div class="kicker">hello world</div><h2>something</h2><p>yippe</p></div>
+        <div class="about-box">
+          <div class="about-copy">
+            <p>kể từ ngày gia nhập LGBT, tôi cảm thấy mình quý phái hẳn ra, không giống như hồi đấy, tôi luôn giam mình trong 4 bức tường và từ chối gia nhập vào cộng đồng, thì nay, tôi đã có thể đường đường chính chính bước ra ngoài xã hội, tôi dần cảm thấy khinh bỉ bọn Xì-trây, nhìn họ giống như những kẻ thất bại chạm đáy xã hội, ngẫm lại thấy mình thật may mắn và víp prồ, nói không phải tự cao chứ tôi nghĩ rằng tôi đã chạm đến tầng lớp tối thượng trong xã hội này, tôi nghĩ rằng chính phủ nên ban hành luật riêng đối với những kẻ ko gia nhập LGBT, ra đường phải biết cúi cái mặt xuống, khệnh khạng bố sút gãy chim</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>walahi</strong><span>abcdef</span></div>
+            <div class="stat"><strong>trash</strong><span>assaddsads</span></div>
+            <div class="stat"><strong>domixxii</strong><span>hihihihi</span></div>
+            <div class="stat"><strong>horny</strong><span>hehehehehe</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-head"><div class="kicker">nah bo</div><h2>cucu</h2><p>chym cu buom</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">😏</div><h3>dep trai</h3><p>Sắc dục là tai họa của đời này, chúng ta gặp phải, lâm nguy khó tránh. Nữ sắc suy cho cùng cũng chỉ là da với thịt, máu mủ tanh hôi. Cái bẫy luân hồi đau khổ vô lượng kiếp, sa chân vào lục đục biết bao giờ thoát khỏi? Đừng vì thế mà cho những người bet trung thành, người còn niềm tin vào anh chết tức tưởi…	</p></article>
+          <article class="card"><div class="icon">😘</div><h3>phong cach</h3><p>Mình quyết định li hôn dù con mình mới đc 2 tháng.
+Mình phát hiện tin nhắn zalo ẩn chồng mình tìm trai bao, ôi mình run rẩy lúc đó không tin vào mắt mình. Cái ngày đó là ngày mình mang bầu tuần 36 còn bị cúm b nên phải về nhà ngoại để đi bác sĩ gần đó. Thế mà chồng mình tìm trai bao, cọc trước, hẹn đến nhà mình nơi mà mình vun vén, góp rất nhiều tiền để sửa sang. Mình hận mình đau thực sự ý, sao 1 con người có thể ác và vô đạo đức đến thế. Mọi sự ủng hộ và hỗ trợ vì 1 người không xứng đáng	</p></article>
+          <article class="card"><div class="icon">😡</div><h3>dang cap</h3><p>Khủng khiếp quá !..kinh hãi quá!... tan nát quá!
+.. ghê rợn quá!... mất vía quáaaa....
+nói ra thì chết mất , thì đau...,thì cứng cả quai hàm,thì đau mắt cá chân mất!
+Ngoài sức tưởng tượng, ngoài pháp luật, ngoài đạo đức, ngoài vùng phủ sóng, ngoài tyêu
+Nghe tin chấn động đây,tin sét đánh đây,tin nổ trời đây.👹🥵😪😈🤧🤢😫🫤😞😤😑😱</p></article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-head"><div class="kicker">pr0jects 💥</div><h2>sth</h2><p>Nhungz thu xam loz tung lam</p></div>
+        <div class="grid">
+          <article class="card project"><span class="pill">hehe</span><h3>cai web cu loz nay</h3><p>no do</p><div class="stack"><span>gehihi</span><span>gi pi ti</span><span>lam cho tao</span></div><p style="margin-top:18px"><a href="https://hihi.io.vn" target="_blank" rel="noopener">bam thu di? ↗</a></p></article>
+          <article class="card project"><span class="pill">cai gi day</span><h3>useless website</h3><p>useless.hihi.io.vn</p><div class="stack"><span>useless</span><span>vo dung</span><span>deo de lam gi</span></div></article>
+          <article class="card project"><span class="pill">😳</span><h3>cktoj dang cap</h3><p>AI make it worse cktoj.cum</p><div class="stack"><span>AI</span><span>hihi</span><span>hehe</span></div></article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="contact"><div><div class="kicker">phai ban khong cung thu nhe</div><h2>toi can ban</h2><p>let chjt together</p></div><a class="btn primary spin-hover" href="#" target="_blank" rel="noopener">link j ko biet ↗</a></div>
+      </section>
+    </main>
+    <footer><span>© 2027 GiaoSu. Made with Gehihi and Chat gi pi ti.</span><span>Designed to be a builshjt website ✦</span></footer>
+  </div>
+  <div class="helicopter" title="Helikopter helikopter!">🚁</div>
+  <audio id="heliAudio" src="sound.mp3" preload="auto"></audio>
+
+  <script>
+    // Danh sách các phần tử sẽ "nổi điên" khi di chuột vào
+    const trollSelectors = [
+      '.card', '.btn', '.eyebrow', '.lead', '.orb', '.orbit-tag', 
+      '.stat', '.about-copy', '.section-head h2', '.section-head p', 
+      '.brand', '.navlinks a', '.contact', 'footer span', 'h1 span'
+    ];
+
+    const targets = document.querySelectorAll(trollSelectors.join(','));
+    let activeTarget = null;
+    let homeRect = null;
+    let chaosTimer = null;
+
+    targets.forEach(el => el.classList.add('troll-flying'));
+
+    // Hàm tạo tọa độ bay loạn xạ ngẫu nhiên khắp màn hình
+    function goCrazy(el) {
+      if (!homeRect) return;
+      
+      // Giới hạn phạm vi bay để không bị văng quá xa khỏi màn hình
+      const maxX = Math.max(window.innerWidth * 0.45, 250);
+      const maxY = Math.max(window.innerHeight * 0.45, 250);
+
+      let randX = (Math.random() - 0.5) * 2 * maxX;
+      let randY = (Math.random() - 0.5) * 2 * maxY;
+
+      // Ép phần tử không bị trôi ra ngoài mép trên/trái/phải của màn hình
+      if (homeRect.left + randX < 10) randX = 10 - homeRect.left;
+      if (homeRect.right + randX > window.innerWidth - 10) randX = window.innerWidth - 10 - homeRect.right;
+      if (homeRect.top + randY < 10) randY = 10 - homeRect.top;
+
+      const randRot = (Math.random() - 0.5) * 720; // Xoay loạn xạ từ -360 đến +360 độ
+      const randScale = 0.75 + Math.random() * 0.6; // Phóng to thu nhỏ ngẫu nhiên
+
+      el.style.transform = `translate(${randX}px, ${randY}px) rotate(${randRot}deg) scale(${randScale})`;
+    }
+
+    // Dừng bay và đưa phần tử về chỗ cũ
+    function stopChaos() {
+      if (activeTarget) {
+        clearInterval(chaosTimer);
+        activeTarget.classList.remove('is-mad');
+        activeTarget.style.transform = '';
+        activeTarget = null;
+        homeRect = null;
+      }
+    }
+
+    // Theo dõi tọa độ chuột toàn màn hình
+    document.addEventListener('mousemove', (e) => {
+      // Nếu đang có phần tử bay loạn, kiểm tra xem chuột còn nằm trong "vùng gốc" của nó không
+      if (activeTarget && homeRect) {
+        const insideHome = (
+          e.clientX >= homeRect.left &&
+          e.clientX <= homeRect.right &&
+          e.clientY >= homeRect.top &&
+          e.clientY <= homeRect.bottom
+        );
+        if (!insideHome) {
+          stopChaos(); // Rời chuột khỏi vị trí gốc -> Dừng ngay lập tức!
+        }
+        return;
+      }
+
+      // Tìm phần tử con sâu nhất dưới con trỏ chuột khớp với danh sách troll
+      const hoveredEl = e.target.closest(trollSelectors.join(','));
+      if (hoveredEl) {
+        activeTarget = hoveredEl;
+        // Lưu lại tọa độ gốc trước khi nó bay đi
+        homeRect = hoveredEl.getBoundingClientRect();
+        activeTarget.classList.add('is-mad');
+        
+        goCrazy(activeTarget); // Bay cú đầu tiên ngay lập tức
+        chaosTimer = setInterval(() => goCrazy(activeTarget), 160); // Tiếp tục bay loạn mỗi 0.16 giây
+      }
+    });
+
+    // Dừng khi cuộn trang hoặc chuột rời khỏi cửa sổ trình duyệt
+    window.addEventListener('scroll', stopChaos, { passive: true });
+    document.addEventListener('mouseleave', stopChaos);
+
+    // Click trực thăng để bay vòng một vòng và phát hết file âm thanh
+    const heli = document.querySelector('.helicopter');
+    const heliAudio = document.getElementById('heliAudio');
+    heli.addEventListener('click', () => {
+      if (heliAudio) {
+        heliAudio.currentTime = 0;
+        heliAudio.play().catch(() => {});
+      }
+
+      heli.animate([
+        { transform: 'translate(0,0) rotate(0deg)' },
+        { transform: 'translate(-35vw,-20vh) rotate(360deg)' },
+        { transform: 'translate(-65vw,4vh) rotate(720deg)' },
+        { transform: 'translate(0,0) rotate(1080deg)' }
+      ], { duration: 1500, easing: 'ease-in-out' });
+    });
+  </script>
+</body>
+</html>
