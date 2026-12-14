@@ -11,7 +11,7 @@
     @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
     :root{--bg:#080b1a;--panel:rgba(17,23,48,.72);--text:#f4f6ff;--muted:#a7b0cc;--cyan:#63f3ff;--pink:#ff65c8;--violet:#9c83ff;--line:rgba(154,171,255,.17)}
     *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 12% 5%,rgba(83,73,196,.23),transparent 34%),radial-gradient(ellipse at 90% 35%,rgba(255,70,174,.13),transparent 32%),var(--bg);color:var(--text);font-family:'Be Vietnam Pro',sans-serif;overflow-x:hidden}
+    body{margin:0;background:radial-gradient(ellipse at 12% 5%,rgba(83,73,196,.23),transparent 34%),radial-gradient(ellipse at 90% 35%,rgba(255,70,174,.13),transparent 32%),var(--bg);color:var(--text);font-family:'Be Vietnam Pro',sans-serif;overflow-x:hidden;user-select:none;-webkit-user-select:none}
     body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:-1}
     a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
     nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
@@ -131,6 +131,9 @@ Nghe tin chấn động đây,tin sét đánh đây,tin nổ trời đây.👹�
   <audio id="heliAudio" src="sound.mp3" preload="auto"></audio>
 
   <script>
+    // Chặn bôi đen văn bản
+    document.addEventListener('selectstart', (e) => e.preventDefault());
+
     // Danh sách các phần tử sẽ "nổi điên" khi di chuột vào
     const trollSelectors = [
       '.card', '.btn', '.eyebrow', '.lead', '.orb', '.orbit-tag', 
@@ -139,77 +142,67 @@ Nghe tin chấn động đây,tin sét đánh đây,tin nổ trời đây.👹�
     ];
 
     const targets = document.querySelectorAll(trollSelectors.join(','));
-    let activeTarget = null;
-    let homeRect = null;
-    let chaosTimer = null;
+    const madSet = new WeakSet();
 
-    targets.forEach(el => el.classList.add('troll-flying'));
+    targets.forEach(el => {
+      el.classList.add('troll-flying');
+      el.dataset.homeLeft = '';
+    });
 
-    // Hàm tạo tọa độ bay loạn xạ ngẫu nhiên khắp màn hình
-    function goCrazy(el) {
-      if (!homeRect) return;
-      
-      // Giới hạn phạm vi bay để không bị văng quá xa khỏi màn hình
+    function goCrazy(el, homeRect) {
       const maxX = Math.max(window.innerWidth * 0.45, 250);
       const maxY = Math.max(window.innerHeight * 0.45, 250);
 
       let randX = (Math.random() - 0.5) * 2 * maxX;
       let randY = (Math.random() - 0.5) * 2 * maxY;
 
-      // Ép phần tử không bị trôi ra ngoài mép trên/trái/phải của màn hình
       if (homeRect.left + randX < 10) randX = 10 - homeRect.left;
       if (homeRect.right + randX > window.innerWidth - 10) randX = window.innerWidth - 10 - homeRect.right;
       if (homeRect.top + randY < 10) randY = 10 - homeRect.top;
 
-      const randRot = (Math.random() - 0.5) * 720; // Xoay loạn xạ từ -360 đến +360 độ
-      const randScale = 0.75 + Math.random() * 0.6; // Phóng to thu nhỏ ngẫu nhiên
+      const randRot = (Math.random() - 0.5) * 720;
+      const randScale = 0.75 + Math.random() * 0.6;
 
       el.style.transform = `translate(${randX}px, ${randY}px) rotate(${randRot}deg) scale(${randScale})`;
     }
 
-    // Dừng bay và đưa phần tử về chỗ cũ
-    function stopChaos() {
-      if (activeTarget) {
-        clearInterval(chaosTimer);
-        activeTarget.classList.remove('is-mad');
-        activeTarget.style.transform = '';
-        activeTarget = null;
-        homeRect = null;
-      }
+    function startFlyingForever(el) {
+      if (!el || madSet.has(el)) return;
+      madSet.add(el);
+
+      const rect = el.getBoundingClientRect();
+      const homeRect = {
+        left: rect.left,
+        right: rect.right,
+        top: rect.top,
+        bottom: rect.bottom
+      };
+
+      el.classList.add('is-mad');
+      goCrazy(el, homeRect);
+      setInterval(() => goCrazy(el, homeRect), 160);
     }
 
-    // Theo dõi tọa độ chuột toàn màn hình
     document.addEventListener('mousemove', (e) => {
-      // Nếu đang có phần tử bay loạn, kiểm tra xem chuột còn nằm trong "vùng gốc" của nó không
-      if (activeTarget && homeRect) {
-        const insideHome = (
-          e.clientX >= homeRect.left &&
-          e.clientX <= homeRect.right &&
-          e.clientY >= homeRect.top &&
-          e.clientY <= homeRect.bottom
-        );
-        if (!insideHome) {
-          stopChaos(); // Rời chuột khỏi vị trí gốc -> Dừng ngay lập tức!
-        }
-        return;
-      }
-
-      // Tìm phần tử con sâu nhất dưới con trỏ chuột khớp với danh sách troll
       const hoveredEl = e.target.closest(trollSelectors.join(','));
       if (hoveredEl) {
-        activeTarget = hoveredEl;
-        // Lưu lại tọa độ gốc trước khi nó bay đi
-        homeRect = hoveredEl.getBoundingClientRect();
-        activeTarget.classList.add('is-mad');
-        
-        goCrazy(activeTarget); // Bay cú đầu tiên ngay lập tức
-        chaosTimer = setInterval(() => goCrazy(activeTarget), 160); // Tiếp tục bay loạn mỗi 0.16 giây
+        startFlyingForever(hoveredEl);
       }
     });
 
-    // Dừng khi cuộn trang hoặc chuột rời khỏi cửa sổ trình duyệt
-    window.addEventListener('scroll', stopChaos, { passive: true });
-    document.addEventListener('mouseleave', stopChaos);
+    // Bấm link vẫn mở bình thường mà không dừng bay
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+
+      if (!href.startsWith('#')) {
+        e.preventDefault();
+        const target = link.getAttribute('target') === '_blank' ? '_blank' : '_self';
+        window.open(href, target, 'noopener,noreferrer');
+      }
+    });
 
     // Click trực thăng để bay vòng một vòng và phát hết file âm thanh
     const heli = document.querySelector('.helicopter');
